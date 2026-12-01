@@ -4,12 +4,11 @@
 #--------------------
 
 import streamlit as st
-import plotly.express as px
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_score, recall_score, accuracy_score, confusion_matrix, f1_score
 from streamlit import session_state as ss
-
+import altair as alt
 
 def update_ss(kname, ssname):
     """
@@ -46,39 +45,72 @@ def make_df(N_1, N_2, mu_1, mu_2, sigma_1, sigma_2):
 
 @st.cache_data
 def make_fig(df, dot_colors):
-    fig00 = px.scatter(
-        data_frame = df,
-        x = 'proba_score',
-        y = 'jitter',
-        color = 'class',
-        color_discrete_sequence = dot_colors,
-        template='plotly_dark',
-        width = 900,
-        height = 250,
-        labels={"proba_score": "Score", "jitter": ""},
-        title = "",
+
+    # Scatter plot
+    scatter = (
+        alt.Chart(df)
+        .mark_circle(size=16)
+        .encode(
+            x=alt.X(
+                'proba_score:Q',
+                title='Score',
+                scale=alt.Scale(domain=[-0.005, 1.005], nice=False, zero=False),
+                axis=alt.Axis(
+                    values=[i / 10 for i in range(11)],
+                    format='.1f',
+                    grid=False,
+                    domain=True,
+                    domainColor='white',
+                    domainWidth=2,
+                    tickColor='white',
+                    labelFontSize=25,
+                    titleFontSize=25
+                )
+            ),
+            y=alt.Y(
+                'jitter:Q',
+                title=None,
+                scale=alt.Scale(domain=[-0.035,  2.035], nice=False, zero=False),
+                axis=alt.Axis(
+                    labels=False,
+                    ticks=False,
+                    grid=False,
+                    domain=True,
+                    domainColor='white',
+                    domainWidth=2
+                )
+            ),
+            color=alt.Color(
+                'class:N',
+                scale=alt.Scale(range=dot_colors),
+                legend=None
+            )
         )
-    _ = fig00.update_xaxes(showline = True, linecolor = 'white', linewidth = 2, row = 1, col = 1, mirror = True)
-    _ = fig00.update_yaxes(showline = True, linecolor = 'white', linewidth = 2, row = 1, col = 1, mirror = True)
-    _ = fig00.update_traces(marker=dict(size=4))
-    _ = fig00.update_layout(xaxis=dict(showgrid=False, zeroline=False), yaxis=dict(showgrid=False, zeroline=False))
-    _ = fig00.update_layout(xaxis_range=[-0.00001, +1.00001])
-    _ = fig00.update_layout(paper_bgcolor="#000000") # "#350030"
-    _ = fig00.update_yaxes(showticklabels=False)
-    # text font sizes 
-    # _ = fig00.update_layout(title_font_size=25)
-    _ = fig00.update_layout(xaxis_title_font_size=25)
-    _ = fig00.update_layout(yaxis_title_font_size=25)
-    _ = fig00.update_layout(xaxis_tickfont_size=25)
-    _ = fig00.update_layout(legend_font_size=20)
-    # _ = fig00.update_layout(title_y=0.96)
-    _ = fig00.update_layout(showlegend=False)
-    _ = fig00.update_layout(yaxis_title=None)
-    _ = fig00.update_layout(margin=dict(t=10, b=10, l=30, r=30))
-    # _ = fig00.update_layout(xaxis={'side': 'top'}) # , yaxis={'side': 'right'}  )
-    _ = fig00.update_xaxes(tickmode="linear",tick0=0,dtick=0.1, tickformat=".1f")
-    # 
-    return(fig00)
+        .properties(
+            width=800,
+            height=250,
+        )
+    )
+
+    return (scatter)
+
+def make_fig_formats(fig):
+    fig = (
+        fig.properties(
+            padding={
+                "left": 13,
+                "right": 13,
+                "top": 5,
+                "bottom": 5
+            }
+        )
+        .configure_view(
+            stroke='white',
+            strokeWidth=2
+        )
+    )
+    return fig
+
 
 
 @st.cache_data
