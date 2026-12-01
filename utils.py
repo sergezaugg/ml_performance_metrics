@@ -4,7 +4,6 @@
 #--------------------
 
 import streamlit as st
-# import plotly.express as px
 import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score, precision_score, recall_score, accuracy_score, confusion_matrix, f1_score
