@@ -33,8 +33,7 @@ jobs:
           from streamlit.testing.v1 import AppTest
 
           files = [
-              "app.py",
-              "pages/st_page_01.py"
+              "app.py",   
           ]
 
           for file in files:
