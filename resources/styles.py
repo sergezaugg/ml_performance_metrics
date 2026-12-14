@@ -104,9 +104,6 @@ def apply_global_styles():
             pointer-events: none;
         }
     </style>
-    <div class="app-label">
-        v1.3.1<br>© 2026 Serge Zaugg
-    </div>
     """, unsafe_allow_html=True)
 
   

@@ -14,8 +14,12 @@ apply_global_styles() # apply custom CSS styles
 
 # add main title in top bar via CSS 
 st.markdown("""
-<div class="app-title">Interactive Guide to Machine Learning Performance Metrics</div>
-""", unsafe_allow_html=True)
+    <div class="app-title">Interactive Guide to Machine Learning Performance Metrics</div>
+    """, unsafe_allow_html=True)
+
+st.markdown("""
+    <div class="app-label">v1.3.2<br>© 2026 Serge Zaugg</div>
+    """, unsafe_allow_html=True)
 
 st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
 
