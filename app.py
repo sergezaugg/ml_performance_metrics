@@ -9,37 +9,19 @@ from streamlit import session_state as ss
 import numpy as np
 from resources.styles import apply_global_styles
 
-st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="ML metrics", page_icon='pics/z_logo_violet.png')
+st.set_page_config(layout="wide", initial_sidebar_state="expanded", page_title="ML metrics", page_icon='pics/z_logo_gold.png')
 apply_global_styles() # apply custom CSS styles 
-
-# change color of navigation bar background       
-st.markdown("""
-    <style>
-    .stAppHeader {background-color: #000000;}
-    </style>
-""", unsafe_allow_html=True)
 
 # add main title in top bar via CSS 
 st.markdown("""
-<style>
-    .app-title {
-        position: fixed;
-        top: +13px;  /* decrease to move up */
-        font-size: 27px;
-        font-weight: 600;
-        color: #eeeeff;
-        z-index: 999999;
-        pointer-events: none;
-    }
-</style>
 <div class="app-title">Interactive Guide to Machine Learning Performance Metrics</div>
 """, unsafe_allow_html=True)
 
 # initial value of session state
 if 'upar' not in ss:
     ss["upar"] = {
-        "col_a" : "#FF0077",
-        "col_b" : "#0080FF",
+        "col_a" : "#ff9900",
+        "col_b" : "#0088ee",
         "dth" : 0.5,
         "N_1" : 1000,
         "mu_1" : 0.20,
@@ -60,6 +42,6 @@ pg.run()
 with st.sidebar:
     # logos an links
     c1, c2 = st.columns([55,200])
-    st.logo(image='pics/z_logo_violet.png', size="large", link="https://github.com/sergezaugg")
+    st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
 
        

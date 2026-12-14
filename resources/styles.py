@@ -8,6 +8,27 @@ import streamlit as st
 def apply_global_styles():
     """Apply global CSS styles to the Streamlit app."""
 
+    # change color of navigation bar background       
+    st.markdown("""
+        <style>
+        .stAppHeader {background-color: #000000;}
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+        <style>
+        .app-title {
+            position: fixed;
+            top: +13px;  /* decrease to move up */
+            font-size: 27px;
+            font-weight: 600;
+            color: #EBE3DA;
+            z-index: 999999;
+            pointer-events: none;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
     # enforce min and max accepted screen width via CSS
     st.markdown("""
         <style>
