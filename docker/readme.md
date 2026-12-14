@@ -25,15 +25,4 @@ http://localhost:50111
 ```
 docker stop perfmet-cont
 ```
-## 3. Clean-up
-
-### 3.1 Remove container
-```
-docker rm -f perfmet-cont
-```
-
-### 3.2 Erase image
-```
-docker rmi ml-perf-met:v0.0.0
-```
 

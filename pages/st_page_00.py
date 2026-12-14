@@ -12,7 +12,7 @@ with col_aa:
     with st.container(border=True, key='conta_02'):
         st.markdown(
         '''    
-        :violet[**SUMMARY**]
+        :primary[**SUMMARY**]
 
         In applied ML, metrics such as the Precision and Recall are used to evaluate classification models, 
         but their practical meaning can be difficult to grasp. This app simulates model predictions 
@@ -23,7 +23,7 @@ with col_aa:
     
         st.markdown(
         '''  
-        :violet[**APPLICATIONS**]
+        :primary[**APPLICATIONS**]
 
         With this dashboard, the behavior of performance metrics can be intuitively explained.
         For example:
@@ -38,7 +38,7 @@ with col_aa:
 
         st.markdown(
         '''
-        :violet[**DETAILS**]  
+        :primary[**DETAILS**]  
         
         * Beta distribution is used to simulate the scores 
 
