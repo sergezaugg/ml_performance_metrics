@@ -1,4 +1,3 @@
-
 #--------------------             
 # Author : Serge Zaugg
 # Description : A Streamlit dashboard to illustrate ML performance metrics 
@@ -15,7 +14,6 @@ import altair as alt
 import pandas as pd
 
 col_aa, col_bb, = st.columns([1.00,  0.20])
-
 
 with st.sidebar:
     with st.container(border=True):

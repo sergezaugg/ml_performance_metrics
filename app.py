@@ -17,6 +17,8 @@ st.markdown("""
 <div class="app-title">Interactive Guide to Machine Learning Performance Metrics</div>
 """, unsafe_allow_html=True)
 
+st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
+
 # initial value of session state
 if 'upar' not in ss:
     ss["upar"] = {
@@ -38,10 +40,3 @@ p2 = st.Page("pages/st_page_about.py", title="About")
 
 pg = st.navigation([p1, p0, p2])
 pg.run()
-
-with st.sidebar:
-    # logos an links
-    c1, c2 = st.columns([55,200])
-    st.logo(image='pics/z_logo_gold.png', size="large", link="https://github.com/sergezaugg")
-
-       
